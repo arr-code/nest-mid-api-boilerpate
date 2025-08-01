@@ -1,0 +1,50 @@
+# Configuration for the middle API service
+
+[api]
+# External API configurations
+base_url = "https://api.example.com"
+timeout = 30000
+retry_attempts = 3
+
+[security]
+# IP whitelist - add allowed client IPs
+ip_whitelist = [
+  "127.0.0.1",
+  "::1",
+  "192.168.1.0/24"
+]
+
+# API keys for external services
+[auth]
+api_key = "your-api-key-here"
+secret_key = "your-secret-key-here"
+
+[cors]
+# CORS configuration
+enabled = true
+origin = "*"
+methods = ["GET", "POST", "PUT", "DELETE", "OPTIONS"]
+allowed_headers = ["Content-Type", "Authorization", "X-API-Key"]
+
+[logging]
+# Logging configuration
+level = "info"
+file_path = "./logs/app.log"
+console_output = true
+log_requests = true
+log_responses = true
+
+[rate_limit]
+# Rate limiting configuration
+enabled = true
+# Maximum number of requests per time window
+ttl = 60000  # Time window in milliseconds (1 minute)
+limit = 100  # Maximum requests per time window
+# Skip successful requests (only count failed requests)
+skip_successful_requests = false
+# Skip failed requests (only count successful requests)
+skip_failed_requests = false
+# Block duration after limit exceeded (in milliseconds)
+block_duration = 300000  # 5 minutes
+# Whitelist IPs that bypass rate limiting
+whitelist_ips = ["127.0.0.1", "::1"]
