@@ -3,6 +3,7 @@ import { Module, NestModule, MiddlewareConsumer } from '@nestjs/common';
 import { HttpModule } from '@nestjs/axios';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { APP_GUARD } from '@nestjs/core';
+import { ConfigModule } from '@/config/config.module';
 import { ConfigService } from '@/config/config.service';
 import { Logger } from '@/utils/logger';
 import { ApiProxyService } from '@/services/api-proxy.service';
@@ -13,11 +14,13 @@ import { CustomThrottlerGuard } from '@/middlewares/rate-limit.guard';
 
 @Module({
   imports: [
+    ConfigModule,
     HttpModule.register({
       timeout: 30000,
       maxRedirects: 3,
     }),
     ThrottlerModule.forRootAsync({
+      imports: [ConfigModule],
       useFactory: (configService: ConfigService) => {
         const rateLimitConfig = configService.rateLimit;
         return [
@@ -35,7 +38,6 @@ import { CustomThrottlerGuard } from '@/middlewares/rate-limit.guard';
   ],
   controllers: [ApiController],
   providers: [
-    ConfigService,
     Logger,
     ApiProxyService,
     {

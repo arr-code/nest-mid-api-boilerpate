@@ -14,6 +14,7 @@ A clean and minimal NestJS boilerplate for a middle API service that forwards re
 - 🌐 **CORS Support** with configuration
 - ✅ **TypeScript** with proper interfaces and models
 - 🧪 **Validation** with class-validator
+- 📖 **Swagger/OpenAPI Documentation** with interactive UI
 
 ## Project Structure
 
@@ -44,6 +45,39 @@ npm run build
 npm run start:prod
 ```
 
+## API Documentation
+
+The API includes comprehensive Swagger/OpenAPI documentation with an interactive UI.
+
+### Accessing Documentation
+
+Once the server is running, visit:
+- **Swagger UI**: `http://localhost:3000/api-docs`
+- **OpenAPI JSON**: `http://localhost:3000/api-docs-json`
+
+### Features
+
+- 📋 **Interactive API Explorer** - Test endpoints directly from the browser
+- 🔐 **Authentication Support** - JWT Bearer tokens and API key authentication
+- 📝 **Comprehensive Schemas** - Detailed request/response models
+- 🏷️ **Organized by Tags** - Endpoints grouped by functionality (health, proxy)
+- 💡 **Example Requests** - Pre-filled examples for each endpoint
+- 🎨 **Custom Styling** - Professional appearance with dark theme
+
+### Authentication in Swagger
+
+The API supports two authentication methods:
+
+1. **API Key Authentication**:
+   - Click "Authorize" in Swagger UI
+   - Enter your API key in the "api-key" field
+   - Format: `X-API-Key: your-api-key-here`
+
+2. **JWT Bearer Token**:
+   - Click "Authorize" in Swagger UI
+   - Enter your JWT token in the "JWT-auth" field
+   - Format: `Bearer your-jwt-token-here`
+
 ## Configuration
 
 Edit `config.toml` to configure:
@@ -56,6 +90,8 @@ Edit `config.toml` to configure:
 - Logging preferences
 
 ## API Endpoints
+
+> 📖 **For detailed documentation with interactive examples, visit the Swagger UI at `http://localhost:3000/api-docs`**
 
 ### Health Check
 ```
